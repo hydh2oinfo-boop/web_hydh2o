@@ -1,0 +1,17 @@
+{
+  "title": "HYDH₂O | Pure Water in Pure Glass — Zero Microplastics",
+  "description": "HYDH₂O crafts pure mineral-balanced water in reusable sculpted glass bottles (Curve & Column 500ml/750ml). Zero microplastics and circular sustainability for hospitality, fine dining, and events.",
+  "robots": {
+    "index": true
+  },
+  "icons": {
+    "icon": "/favicon.png?v=2"
+  },
+  "openGraph": {
+    "image": "/assets/hydh2o-brand-blue.png"
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
