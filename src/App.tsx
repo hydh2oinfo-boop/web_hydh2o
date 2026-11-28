@@ -19,43 +19,103 @@ import Footer from "./components/Footer";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const ROUTE_SEO: Record<string, { title: string; description: string; canonicalPath: string; sectionId?: string }> = {
+  "/products": {
+    title: "Glass Water Bottles — Curve & Column 500ml / 750ml | HYDH₂O",
+    description: "Explore HYDH₂O Curve and Column reusable glass water bottles in 500ml and 750ml formats for fine dining, hospitality, and luxury events.",
+    canonicalPath: "/products",
+    sectionId: "products",
+  },
+  "/calculator": {
+    title: "Bulk Glass Water Order & Quotation Calculator | HYDH₂O",
+    description: "Estimate pricing and request instant quotations for Curve and Column reusable glass water bottles starting from 10 bottles.",
+    canonicalPath: "/calculator",
+    sectionId: "calculator",
+  },
+  "/about": {
+    title: "About HYDH₂O | Crafted Purity & Sustainable Glass Craft",
+    description: "Learn how HYDH₂O replaces single-use plastic water bottles with zero-microplastic mineral-balanced hydration in reusable glass.",
+    canonicalPath: "/about",
+    sectionId: "about",
+  },
+  "/why-hydh2o": {
+    title: "Why HYDH₂O | Zero Microplastics & Circular Glass Hydration",
+    description: "Discover why hospitality venues and events choose HYDH₂O reusable glass bottles over single-use plastic.",
+    canonicalPath: "/why-hydh2o",
+  },
+  "/why-hydh20": {
+    title: "Why HYDH₂O | Zero Microplastics & Circular Glass Hydration",
+    description: "Discover why hospitality venues and events choose HYDH₂O reusable glass bottles over single-use plastic.",
+    canonicalPath: "/why-hydh2o",
+  },
+  "/process": {
+    title: "Purification & Closed-Loop Sanitizing Process | HYDH₂O",
+    description: "See HYDH₂O's multi-stage mineral balancing, glass sterilization, and closed-loop bottle collection process.",
+    canonicalPath: "/process",
+    sectionId: "process",
+  },
+  "/certified": {
+    title: "FSSAI & MSME Certified Water Quality Standards | HYDH₂O",
+    description: "View HYDH₂O's FSSAI registration and MSME certifications ensuring pure, laboratory-tested mineral water in glass.",
+    canonicalPath: "/certified",
+    sectionId: "certified",
+  },
+  "/sustainability": {
+    title: "Circular Sustainability & Zero Microplastic Impact | HYDH₂O",
+    description: "Understand how HYDH₂O's refillable glass return loop cuts single-use PET bottle waste for hotels, restaurants, and events.",
+    canonicalPath: "/sustainability",
+    sectionId: "sustainability",
+  },
+  "/founders": {
+    title: "Meet the Founders | HYDH₂O",
+    description: "Meet the leadership team building HYDH₂O's pure water in pure glass movement in Hyderabad.",
+    canonicalPath: "/founders",
+    sectionId: "founders",
+  },
+  "/gallery": {
+    title: "Venues, Events & Community Gallery | HYDH₂O",
+    description: "See HYDH₂O glass bottles served across leading hospitality venues, lounges, dining tables, and events.",
+    canonicalPath: "/gallery",
+    sectionId: "gallery",
+  },
+  "/contact": {
+    title: "Contact & Bulk Hydration Enquiries | HYDH₂O",
+    description: "Get in touch with HYDH₂O for hospitality partnerships, custom quotes, event deliveries, or general enquiries.",
+    canonicalPath: "/contact",
+    sectionId: "contact",
+  },
+  "/feedback": {
+    title: "Customer Feedback & Reviews | HYDH₂O",
+    description: "Share your experience and read verified community reviews for HYDH₂O Pure Water in Pure Glass.",
+    canonicalPath: "/feedback",
+  },
+};
+
+function normalizePath(pathname: string): string {
+  if (!pathname || pathname === "/") return "/";
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
 export default function App() {
   const [currentPath, setCurrentPath] = useState(() =>
-    typeof window !== "undefined" ? window.location.pathname : "/"
+    typeof window !== "undefined" ? normalizePath(window.location.pathname) : "/"
   );
 
   useEffect(() => {
     const handlePopState = () => {
-      setCurrentPath(window.location.pathname);
+      setCurrentPath(normalizePath(window.location.pathname));
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
 
   useEffect(() => {
-    const routeSeo: Record<string, { title: string; description: string; canonicalPath: string }> = {
-      "/why-hydh2o": {
-        title: "Why HYDH₂O | Zero Microplastics & Circular Glass Hydration",
-        description: "Discover why hospitality venues and events choose HYDH₂O reusable glass bottles over single-use plastic.",
-        canonicalPath: "/why-hydh2o",
-      },
-      "/why-hydh20": {
-        title: "Why HYDH₂O | Zero Microplastics & Circular Glass Hydration",
-        description: "Discover why hospitality venues and events choose HYDH₂O reusable glass bottles over single-use plastic.",
-        canonicalPath: "/why-hydh2o",
-      },
-      "/feedback": {
-        title: "Customer Feedback & Reviews | HYDH₂O",
-        description: "Share your experience and read verified community reviews for HYDH₂O Pure Water in Pure Glass.",
-        canonicalPath: "/feedback",
-      },
-    };
-    const meta = routeSeo[currentPath] ?? {
+    const meta = ROUTE_SEO[currentPath] ?? {
       title: "HYDH₂O | Pure Water in Pure Glass — Zero Microplastics",
       description: "HYDH₂O crafts pure mineral-balanced water in reusable sculpted glass bottles (Curve & Column 500ml/750ml). Zero microplastics and circular sustainability for hospitality, fine dining, and events.",
       canonicalPath: "/",
     };
-    const canonicalUrl = `https://hydh2o.com${meta.canonicalPath}`;
+    const canonicalUrl = `https://web-hydh2o.vercel.app${meta.canonicalPath}`;
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
@@ -69,6 +129,14 @@ export default function App() {
   useEffect(() => {
     document.body.style.overflow = "";
     document.documentElement.style.overflow = "";
+    const sectionId = ROUTE_SEO[currentPath]?.sectionId;
+    if (sectionId) {
+      const timer = window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "instant" });
+        ScrollTrigger.refresh();
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
     if (!window.location.hash) {
       window.scrollTo({ top: 0, left: 0, behavior: "instant" });
       document.documentElement.scrollTop = 0;
@@ -76,12 +144,17 @@ export default function App() {
     }
   }, [currentPath]);
 
+  const isHomeLayout =
+    currentPath !== "/why-hydh2o" &&
+    currentPath !== "/why-hydh20" &&
+    currentPath !== "/feedback";
+
   const navigate = (to: string) => {
     document.body.style.overflow = "";
     document.documentElement.style.overflow = "";
     if (to.startsWith("/#") || to.startsWith("#")) {
       const id = to.replace("/#", "").replace("#", "");
-      if (currentPath !== "/") {
+      if (!isHomeLayout) {
         window.history.pushState({}, "", `/#${id}`);
         setCurrentPath("/");
         setTimeout(() => {
@@ -93,16 +166,17 @@ export default function App() {
       }
       return;
     }
-    if (to === currentPath) {
+    const normalized = normalizePath(to);
+    if (normalized === currentPath) {
       window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
       return;
     }
-    window.history.pushState({}, "", to);
-    setCurrentPath(to);
+    window.history.pushState({}, "", normalized);
+    setCurrentPath(normalized);
   };
 
   useEffect(() => {
-    if (currentPath !== "/") return;
+    if (!isHomeLayout) return;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
@@ -131,7 +205,7 @@ export default function App() {
       });
     });
     return () => context.revert();
-  }, [currentPath]);
+  }, [isHomeLayout]);
 
   const progress = useMemo(() => <div className="page-progress" aria-hidden="true" />, []);
 

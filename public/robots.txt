@@ -7,4 +7,4 @@ Allow: /
 User-agent: Googlebot-Image
 Allow: /
 
-Sitemap: https://hydh2o.com/sitemap.xml
+Sitemap: https://web-hydh2o.vercel.app/sitemap.xml
