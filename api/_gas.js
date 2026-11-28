@@ -133,7 +133,7 @@ function renderModerationHtml(targetId, newStatus, found) {
 }
 
 export async function moderateFeedbackHandler(req, res, newStatus) {
-  const url = new URL(req.url || "/", `https://${req.headers.host || "www.hydh2o.in"}`);
+  const url = new URL(req.url || "/", `https://${req.headers.host || "web-hydh2o.vercel.app"}`);
   const queryId = url.searchParams.get("id");
   const body = req.method === "POST" ? await parseRequestBody(req) : {};
   const targetId = queryId || body.id || "";

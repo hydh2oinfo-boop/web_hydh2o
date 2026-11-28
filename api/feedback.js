@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     const category = body.category || "Overall Experience";
     const feedback = body.feedback || "";
     const recommend = body.recommend ?? true;
-    const origin = body.origin || `https://${req.headers.host || "www.hydh2o.in"}`;
+    const origin = body.origin || `https://${req.headers.host || "web-hydh2o.vercel.app"}`;
 
     const id = await resolveSequentialId(body.id, "nextFeedbackNum", "FB");
     const approveUrl = webhookUrl

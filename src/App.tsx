@@ -117,7 +117,7 @@ export default function App() {
       description: "HYDH₂O crafts pure mineral-balanced water in reusable sculpted glass bottles (Curve & Column 500ml/750ml). Zero microplastics and circular sustainability for hospitality, fine dining, and events.",
       canonicalPath: "/",
     };
-    const canonicalUrl = `https://www.hydh2o.in${meta.canonicalPath}`;
+    const canonicalUrl = `https://web-hydh2o.vercel.app${meta.canonicalPath}`;
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
