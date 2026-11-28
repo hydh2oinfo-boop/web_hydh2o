@@ -283,11 +283,11 @@ export default function WhyHydh2oPage({ onNavigate }: { onNavigate?: (to: string
         <div className="why-slide-top-nav">
           <a
             className="why-back"
-            href="/#about"
+            href="/about"
             onClick={(e) => {
               if (onNavigate) {
                 e.preventDefault();
-                onNavigate("/#about");
+                onNavigate("/about");
               }
             }}
           >
@@ -351,11 +351,11 @@ export default function WhyHydh2oPage({ onNavigate }: { onNavigate?: (to: string
               <a
                 className="button button--ghost"
                 style={{ color: "var(--ink)", borderColor: "rgba(10,17,40,.2)" }}
-                href="/#calculator"
+                href="/calculator"
                 onClick={(e) => {
                   if (onNavigate) {
                     e.preventDefault();
-                    onNavigate("/#calculator");
+                    onNavigate("/calculator");
                   }
                 }}
               >
@@ -409,11 +409,11 @@ export default function WhyHydh2oPage({ onNavigate }: { onNavigate?: (to: string
           <div className="why-fix-actions">
             <a
               className="button button--blue"
-              href="/#process"
+              href="/process"
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();
-                  onNavigate("/#process");
+                  onNavigate("/process");
                 }
               }}
             >
@@ -422,11 +422,11 @@ export default function WhyHydh2oPage({ onNavigate }: { onNavigate?: (to: string
             <a
               className="button button--ghost"
               style={{ color: "var(--ink)", borderColor: "rgba(10,17,40,.2)" }}
-              href="/#calculator"
+              href="/calculator"
               onClick={(e) => {
                 if (onNavigate) {
                   e.preventDefault();
-                  onNavigate("/#calculator");
+                  onNavigate("/calculator");
                 }
               }}
             >

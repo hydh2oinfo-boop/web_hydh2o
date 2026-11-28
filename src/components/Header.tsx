@@ -25,19 +25,16 @@ export default function Header({
       </button>
       <nav className={`main-nav ${open ? "is-open" : ""}`} aria-label="Main navigation">
         {NAV_ITEMS.map(([label, id]) => {
-          const isPage = id === "feedback" || id === "why-hydh2o";
+          const href = id === "home" ? "/" : `/${id}`;
           return (
             <a
               key={id}
-              href={isPage ? `/${id}` : `/#${id}`}
+              href={href}
               onClick={(e) => {
                 setOpen(false);
-                if (onNavigate && isPage) {
+                if (onNavigate) {
                   e.preventDefault();
-                  onNavigate(`/${id}`);
-                } else if (onNavigate && !isPage) {
-                  e.preventDefault();
-                  onNavigate(`/#${id}`);
+                  onNavigate(href);
                 }
               }}
             >
@@ -48,11 +45,11 @@ export default function Header({
       </nav>
       <a
         className="header-cta"
-        href="/#calculator"
+        href="/calculator"
         onClick={(e) => {
           if (onNavigate) {
             e.preventDefault();
-            onNavigate("/#calculator");
+            onNavigate("/calculator");
           }
         }}
       >

@@ -24,11 +24,11 @@ export default function Sustainability({
         <div className="sustainability-actions">
           <a
             className="button button--ice"
-            href="#calculator"
+            href="/calculator"
             onClick={(e) => {
               if (onNavigate) {
                 e.preventDefault();
-                onNavigate("/#calculator");
+                onNavigate("/calculator");
               }
             }}
           >
@@ -36,11 +36,11 @@ export default function Sustainability({
           </a>
           <a
             className="button button--ghost"
-            href="#contact"
+            href="/contact"
             onClick={(e) => {
               if (onNavigate) {
                 e.preventDefault();
-                onNavigate("/#contact");
+                onNavigate("/contact");
               }
             }}
           >

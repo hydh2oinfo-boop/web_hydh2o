@@ -8,12 +8,12 @@ export default function BrandMark({
   return (
     <a
       className={`brand-mark ${light ? "brand-mark--light" : ""}`}
-      href="/#home"
+      href="/"
       aria-label="HYDH₂O home"
       onClick={(e) => {
         if (onNavigate) {
           e.preventDefault();
-          onNavigate("/#home");
+          onNavigate("/");
         }
       }}
     >

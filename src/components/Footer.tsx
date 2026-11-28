@@ -4,15 +4,30 @@ import InstagramIcon from "./InstagramIcon";
 import { NAV_ITEMS } from "../constants/navigation";
 import "./Footer.css";
 
-export default function Footer() {
+export default function Footer({
+  onNavigate,
+}: {
+  onNavigate?: (to: string) => void;
+}) {
+  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    if (onNavigate) {
+      e.preventDefault();
+      onNavigate(href);
+    }
+  };
+
   return (
     <footer className="footer">
       <div className="footer-main">
-        <div><BrandMark light /><p>Pure water.<br />Loud presence.</p></div>
+        <div><BrandMark light onNavigate={onNavigate} /><p>Pure water.<br />Loud presence.</p></div>
         <nav aria-label="Footer navigation">
           {NAV_ITEMS.map(([label, id]) => {
-            const isPage = id === "feedback" || id === "why-hydh2o";
-            return <a key={id} href={isPage ? `/${id}` : `/#${id}`}>{label}</a>;
+            const href = id === "home" ? "/" : `/${id}`;
+            return (
+              <a key={id} href={href} onClick={(e) => handleLink(e, href)}>
+                {label}
+              </a>
+            );
           })}
         </nav>
         <div className="footer-contact">
@@ -40,7 +55,11 @@ export default function Footer() {
       </div>
       <div className="footer-bottom">
         <span>© 2025 HYDH₂O</span>
-        <div><a href="#home">Privacy</a><a href="#home">Terms</a><a href="#home">Accessibility</a></div>
+        <div>
+          <a href="/" onClick={(e) => handleLink(e, "/")}>Privacy</a>
+          <a href="/" onClick={(e) => handleLink(e, "/")}>Terms</a>
+          <a href="/" onClick={(e) => handleLink(e, "/")}>Accessibility</a>
+        </div>
         <span>Made to make waves.</span>
       </div>
     </footer>

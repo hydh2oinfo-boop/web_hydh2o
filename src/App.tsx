@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 import Header from "./components/Header";
 import Home from "./components/Home";
@@ -100,9 +100,11 @@ export default function App() {
   const [currentPath, setCurrentPath] = useState(() =>
     typeof window !== "undefined" ? normalizePath(window.location.pathname) : "/"
   );
+  const scrollBehaviorRef = useRef<ScrollBehavior>("instant");
 
   useEffect(() => {
     const handlePopState = () => {
+      scrollBehaviorRef.current = "instant";
       setCurrentPath(normalizePath(window.location.pathname));
     };
     window.addEventListener("popstate", handlePopState);
@@ -115,7 +117,7 @@ export default function App() {
       description: "HYDH₂O crafts pure mineral-balanced water in reusable sculpted glass bottles (Curve & Column 500ml/750ml). Zero microplastics and circular sustainability for hospitality, fine dining, and events.",
       canonicalPath: "/",
     };
-    const canonicalUrl = `https://web-hydh2o.vercel.app${meta.canonicalPath}`;
+    const canonicalUrl = `https://www.hydh2o.in${meta.canonicalPath}`;
     document.title = meta.title;
     document.querySelector('meta[name="description"]')?.setAttribute("content", meta.description);
     document.querySelector('meta[property="og:title"]')?.setAttribute("content", meta.title);
@@ -126,51 +128,75 @@ export default function App() {
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
   }, [currentPath]);
 
-  useEffect(() => {
-    document.body.style.overflow = "";
-    document.documentElement.style.overflow = "";
-    const sectionId = ROUTE_SEO[currentPath]?.sectionId;
-    if (sectionId) {
-      const timer = window.setTimeout(() => {
-        document.getElementById(sectionId)?.scrollIntoView({ behavior: "instant" });
-        ScrollTrigger.refresh();
-      }, 60);
-      return () => window.clearTimeout(timer);
-    }
-    if (!window.location.hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
-  }, [currentPath]);
-
   const isHomeLayout =
     currentPath !== "/why-hydh2o" &&
     currentPath !== "/why-hydh20" &&
     currentPath !== "/feedback";
+
+  useEffect(() => {
+    document.body.style.overflow = "";
+    document.documentElement.style.overflow = "";
+    const behavior = scrollBehaviorRef.current;
+    scrollBehaviorRef.current = "instant";
+
+    const sectionId = ROUTE_SEO[currentPath]?.sectionId;
+    if (sectionId) {
+      const timer = window.setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior });
+        ScrollTrigger.refresh();
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (window.location.hash) {
+      const hashId = window.location.hash.replace("#", "");
+      const timer = window.setTimeout(() => {
+        document.getElementById(hashId)?.scrollIntoView({ behavior });
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+
+    if (!isHomeLayout || behavior === "instant") {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+    }
+  }, [currentPath, isHomeLayout]);
 
   const navigate = (to: string) => {
     document.body.style.overflow = "";
     document.documentElement.style.overflow = "";
     if (to.startsWith("/#") || to.startsWith("#")) {
       const id = to.replace("/#", "").replace("#", "");
-      if (!isHomeLayout) {
-        window.history.pushState({}, "", `/#${id}`);
-        setCurrentPath("/");
-        setTimeout(() => {
-          document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-        }, 80);
+      const cleanRoute = id === "home" ? "/" : `/${id}`;
+      scrollBehaviorRef.current = "smooth";
+      if (!isHomeLayout || cleanRoute !== currentPath) {
+        window.history.pushState({}, "", cleanRoute);
+        setCurrentPath(cleanRoute);
       } else {
-        window.history.pushState({}, "", `/#${id}`);
         document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
       }
       return;
     }
+
     const normalized = normalizePath(to);
     if (normalized === currentPath) {
-      window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      const sectionId = ROUTE_SEO[normalized]?.sectionId;
+      if (sectionId) {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
+      }
       return;
     }
+
+    const targetIsHomeLayout =
+      normalized !== "/why-hydh2o" &&
+      normalized !== "/why-hydh20" &&
+      normalized !== "/feedback";
+    scrollBehaviorRef.current = targetIsHomeLayout ? "smooth" : "instant";
     window.history.pushState({}, "", normalized);
     setCurrentPath(normalized);
   };
@@ -215,7 +241,7 @@ export default function App() {
         {progress}
         <Header onNavigate={navigate} />
         <main><WhyHydh2oPage onNavigate={navigate} /></main>
-        <Footer />
+        <Footer onNavigate={navigate} />
       </>
     );
   }
@@ -226,7 +252,7 @@ export default function App() {
         {progress}
         <Header onNavigate={navigate} />
         <main><Feedback /></main>
-        <Footer />
+        <Footer onNavigate={navigate} />
       </>
     );
   }
@@ -248,7 +274,7 @@ export default function App() {
         <Contact />
         <Feedback />
       </main>
-      <Footer />
+      <Footer onNavigate={navigate} />
     </>
   );
 }

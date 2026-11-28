@@ -606,7 +606,7 @@ function hydh2oStorePlugin(env: Record<string, string> = {}): Plugin {
     <div class="badge">Moderation Confirmed</div>
     <h1>${title}</h1>
     <p>${message}</p>
-    <a href="/#feedback" class="btn">View on Website</a>
+    <a href="/feedback" class="btn">View on Website</a>
   </div>
 </body>
 </html>`
