@@ -12,49 +12,6 @@ export interface FeedbackItem {
 
 export const ADMIN_EMAIL = "hydh2o.info@gmail.com";
 
-const INITIAL_APPROVED_REVIEWS: FeedbackItem[] = [
-  {
-    id: "FB-4",
-    date: "2026-11-27 16:32:18 UTC",
-    name: "Priya N.",
-    rating: 5,
-    category: "Overall Experience",
-    feedback: "Premium glass packaging elevated our entire summit banquet.",
-    recommend: true,
-    status: "APPROVED",
-  },
-  {
-    id: "FB-3",
-    date: "2026-11-27 16:10:05 UTC",
-    name: "Jamie R.",
-    rating: 5,
-    category: "Product Quality",
-    feedback: "Hydration finally understood the assignment.",
-    recommend: true,
-    status: "APPROVED",
-  },
-  {
-    id: "FB-2",
-    date: "2026-11-27 15:45:21 UTC",
-    name: "Alex M.",
-    rating: 5,
-    category: "Bottle Design",
-    feedback: "The kind of bottle you keep on the table long after dinner ends.",
-    recommend: true,
-    status: "APPROVED",
-  },
-  {
-    id: "FB-1",
-    date: "2026-11-27 15:26:50 UTC",
-    name: "Karan V.",
-    rating: 5,
-    category: "Taste",
-    feedback: "Incredible crisp mineral purity. Redefining bottled water.",
-    recommend: true,
-    status: "APPROVED",
-  },
-];
-
 const LOCAL_STORAGE_APPROVED_KEY = "hydh2o_approved_feedbacks";
 
 async function getSheetConfig(): Promise<{
@@ -64,7 +21,8 @@ async function getSheetConfig(): Promise<{
 }> {
   try {
     const res = await fetch("/api/sheets", { cache: "no-store" });
-    if (res.ok) {
+    const contentType = res.headers.get("content-type") || "";
+    if (res.ok && contentType.includes("application/json")) {
       const json = await res.json();
       return {
         feedbacksSheetUrl: json.feedbacksSheetUrl || "",
@@ -116,7 +74,8 @@ async function sendFormSubmitEmail(payload: Record<string, string>, label: strin
 export async function getApprovedFeedbacks(): Promise<FeedbackItem[]> {
   try {
     const res = await fetch("/api/feedback/approved", { cache: "no-store" });
-    if (res.ok) {
+    const contentType = res.headers.get("content-type") || "";
+    if (res.ok && contentType.includes("application/json")) {
       const json = await res.json();
       if (json && json.success && Array.isArray(json.data)) {
         try {
@@ -141,7 +100,7 @@ export async function getApprovedFeedbacks(): Promise<FeedbackItem[]> {
   } catch {
   }
 
-  return INITIAL_APPROVED_REVIEWS;
+  return [];
 }
 
 export async function submitFeedback(data: {
